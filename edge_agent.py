@@ -823,6 +823,7 @@ class EdgeAttendanceAgent:
                     }
                     self._save_punch_cache()
                     self.recent_checkins.appendleft(f"✔ {student_id} (Lưu Offline - {now_hms})")
+                    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] [{self.room_name} | OFFLINE PUNCH] {student_id} - {self.resolved_names.get(student_id, student_id)} (Lưu Offline - {now_hms})", flush=True)
                 self._enqueue_offline(payload)
                 spoken_name = self.resolved_names.get(student_id, student_id)
                 speak(f"Đã điểm danh ngoại tuyến {spoken_name}")
@@ -927,6 +928,25 @@ class EdgeAttendanceAgent:
     # VÒNG LẶP HEADLESS: TỰ DÒ CỔNG USB & PHÁT LUỒNG QUA HTTP 8080
     # ------------------------------------------------------------------
     def run(self) -> str:
+        def _net_watchdog():
+            import socket
+            was_online = True
+            print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] [NET | WATCHDOG] Dang giam sat ket noi mang (chu ky 3s)", flush=True)
+            while True:
+                try:
+                    sock = socket.create_connection(("8.8.8.8", 53), timeout=2)
+                    sock.close()
+                    is_online = True
+                except Exception:
+                    is_online = False
+                if was_online and not is_online:
+                    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] [NET | OFFLINE] Mat ket noi mang", flush=True)
+                elif not was_online and is_online:
+                    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] [NET | ONLINE] Da co mang tro lai", flush=True)
+                was_online = is_online
+                time.sleep(3)
+        threading.Thread(target=_net_watchdog, daemon=True).start()
+
         self.start_ws_listener()
         self.start_offline_sync_worker()
         self.streamer.start()
