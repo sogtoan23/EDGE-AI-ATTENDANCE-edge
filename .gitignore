@@ -6,3 +6,15 @@ local_vectors_cache.json
 session_punch_cache.json
 offline_attendance_queue.json
 .vscode/
+
+# Runtime & Sensitive files
+*.log
+*.pid
+*.bak
+*.backup
+webcams_registry.json
+local_vectors_cache.json
+offline_attendance_queue.json
+session_punch_cache.json
+__pycache__/
+.venv/

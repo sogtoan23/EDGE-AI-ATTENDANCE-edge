@@ -1,3 +1,4 @@
+from voice_notifier import speak
 import os
 os.environ["OPENCV_LOG_LEVEL"] = "SILENT"
 
@@ -823,6 +824,8 @@ class EdgeAttendanceAgent:
                     self._save_punch_cache()
                     self.recent_checkins.appendleft(f"✔ {student_id} (Lưu Offline - {now_hms})")
                 self._enqueue_offline(payload)
+                spoken_name = self.resolved_names.get(student_id, student_id)
+                speak(f"Đã điểm danh ngoại tuyến {spoken_name}")
 
         threading.Thread(target=_worker, daemon=True).start()
 
