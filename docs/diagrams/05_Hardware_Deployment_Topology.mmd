@@ -1,0 +1,9 @@
+flowchart LR
+    CAM["USB 2.0/3.0 UVC 1080p Camera\n2.1m Doorframe Height • 15° Downward Tilt\nShielded USB <=3m"] -->|"V4L2 Direct"| NODE["TEXHOO Q3 Mini-PC\nIntel Celeron N5095 • 4GB DDR4\nDebian 12 • systemd edge-project.service"]
+    PSU["12V DC Power Supply"] --> NODE
+    NODE -->|"3.5mm AUX (ALSA plughw:0,0)"| SPK["Compact Wired Speaker\nOffline VI/EN TTS Feedback"]
+    NODE <-->|"RJ45 Gigabit Ethernet / Wi-Fi"| RTR["Campus Router\nLocal LAN (:8080 MJPEG) + Render HTTPS/WSS"]
+
+    subgraph BOM["Classroom BOM Summary (<$88 Total)"]
+        B1["TEXHOO Q3 (~$65) + USB Camera (~$18) + AUX Speaker & Cabling (~$5) = <$88 / Classroom ($0 Cloud GPU)"]
+    end

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1350" viewBox="0 0 2400 1350">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap');
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace; }
+    </style>
+    <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="65%">
+      <stop offset="55%" stop-color="#0B0F17" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#05080D" stop-opacity="0.65"/>
+    </radialGradient>
+    <marker id="arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#10B981"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Architectural Grid -->
+  <rect width="2400" height="1350" fill="#0B0F17"/>
+  <rect width="2400" height="1350" fill="url(#arch-grid)"/>
+  <rect width="2400" height="1350" fill="url(#vignette)"/>
+
+  <!-- Header Chrome -->
+  <text x="64" y="74" class="sans" font-size="16" font-weight="700" letter-spacing="2.2" fill="#64748B">DUT_SIXTTENDANCE  &#8226;  TECHNICAL ARCHITECTURE &amp; SYSTEM DIAGRAMS</text>
+  <text x="64" y="126" class="sans" font-size="40" font-weight="800" letter-spacing="-0.8" fill="#FFFFFF">04. Relational Database Schema (ERD) — Edge &amp; Cloud Synchronization</text>
+  <rect x="1760" y="64" width="576" height="56" rx="28" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="2048" y="98" text-anchor="middle" class="mono" font-size="16" font-weight="600" fill="#38BDF8">POSTGRESQL  •  UUID + SHA-256 IDEMPOTENCY  •  FERNET AES</text>
+  <line x1="64" y1="158" x2="2336" y2="158" stroke="#1E293B" stroke-width="1.5"/>
+
+  <rect x="84" y="196" width="680" height="360" rx="16" fill="#0F172A" stroke="#A78BFA" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="84" y="196" width="680" height="4" rx="2" fill="#A78BFA"/>
+  <rect x="84" y="200" width="680" height="68" fill="#141E30"/>
+  <text x="108" y="232" class="mono" font-size="22" font-weight="700" fill="#FFFFFF">students</text>
+  <text x="740" y="232" text-anchor="end" class="mono" font-size="13" font-weight="600" fill="#A78BFA">ENCRYPTED BIOMETRIC ROSTER</text>
+  <line x1="84" y1="268" x2="764" y2="268" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="106" y="286" width="44" height="24" rx="6" fill="#182235" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="128" y="303" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#A78BFA">PK</text>
+  <text x="164" y="304" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">student_id</text>
+  <text x="740" y="304" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(32)</text>
+  <text x="164" y="344" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">full_name</text>
+  <text x="740" y="344" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(128) NOT NULL</text>
+  <text x="164" y="384" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">class_code</text>
+  <text x="740" y="384" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(32) NOT NULL</text>
+  <text x="164" y="424" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">encrypted_embedding</text>
+  <text x="740" y="424" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">BYTEA  /* Fernet AES */</text>
+  <text x="164" y="464" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">enrolled_at</text>
+  <text x="740" y="464" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">TIMESTAMPTZ DEFAULT NOW()</text>
+  <rect x="860" y="196" width="680" height="360" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="860" y="196" width="680" height="4" rx="2" fill="#38BDF8"/>
+  <rect x="860" y="200" width="680" height="68" fill="#141E30"/>
+  <text x="884" y="232" class="mono" font-size="22" font-weight="700" fill="#FFFFFF">sessions</text>
+  <text x="1516" y="232" text-anchor="end" class="mono" font-size="13" font-weight="600" fill="#38BDF8">CLASSROOM TIMETABLE</text>
+  <line x1="860" y1="268" x2="1540" y2="268" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="882" y="286" width="44" height="24" rx="6" fill="#182235" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="904" y="303" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">PK</text>
+  <text x="940" y="304" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">session_id</text>
+  <text x="1516" y="304" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">UUID</text>
+  <text x="940" y="344" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">course_code</text>
+  <text x="1516" y="344" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(32) NOT NULL</text>
+  <text x="940" y="384" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">room_code</text>
+  <text x="1516" y="384" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(32) NOT NULL</text>
+  <text x="940" y="424" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">lecturer_id</text>
+  <text x="1516" y="424" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(32) NOT NULL</text>
+  <text x="940" y="464" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">start_time</text>
+  <text x="1516" y="464" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">TIMESTAMPTZ NOT NULL</text>
+  <text x="940" y="504" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">end_time</text>
+  <text x="1516" y="504" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">TIMESTAMPTZ NOT NULL</text>
+  <rect x="1636" y="196" width="680" height="360" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="1636" y="196" width="680" height="4" rx="2" fill="#38BDF8"/>
+  <rect x="1636" y="200" width="680" height="68" fill="#141E30"/>
+  <text x="1660" y="232" class="mono" font-size="22" font-weight="700" fill="#FFFFFF">edge_nodes</text>
+  <text x="2292" y="232" text-anchor="end" class="mono" font-size="13" font-weight="600" fill="#38BDF8">REGISTERED MINI-PC NODES</text>
+  <line x1="1636" y1="268" x2="2316" y2="268" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="1658" y="286" width="44" height="24" rx="6" fill="#182235" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="1680" y="303" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">PK</text>
+  <text x="1716" y="304" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">node_id</text>
+  <text x="2292" y="304" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(64)</text>
+  <text x="1716" y="344" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">room_code</text>
+  <text x="2292" y="344" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(32) NOT NULL</text>
+  <text x="1716" y="384" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">ip_address</text>
+  <text x="2292" y="384" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">INET</text>
+  <text x="1716" y="424" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">camera_source</text>
+  <text x="2292" y="424" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(128)</text>
+  <text x="1716" y="464" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">firmware_version</text>
+  <text x="2292" y="464" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(32)</text>
+  <text x="1716" y="504" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">last_heartbeat</text>
+  <text x="2292" y="504" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">TIMESTAMPTZ</text>
+  <rect x="160" y="700" width="940" height="504" rx="16" fill="#0F172A" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="160" y="700" width="940" height="4" rx="2" fill="#10B981"/>
+  <rect x="160" y="704" width="940" height="68" fill="#141E30"/>
+  <text x="184" y="736" class="mono" font-size="22" font-weight="700" fill="#FFFFFF">attendance_logs</text>
+  <text x="1076" y="736" text-anchor="end" class="mono" font-size="13" font-weight="600" fill="#10B981">EDGE + CLOUD ATTENDANCE LEDGER</text>
+  <line x1="160" y1="772" x2="1100" y2="772" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="182" y="790" width="44" height="24" rx="6" fill="#182235" stroke="#10B981" stroke-width="1.2"/>
+  <text x="204" y="807" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#10B981">PK</text>
+  <text x="240" y="808" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">log_id</text>
+  <text x="1076" y="808" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">UUID</text>
+  <rect x="182" y="830" width="44" height="24" rx="6" fill="#182235" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="204" y="847" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F59E0B">UQ</text>
+  <text x="240" y="848" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">idempotency_key</text>
+  <text x="1076" y="848" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">CHAR(64) UNIQUE /* SHA-256 */</text>
+  <rect x="182" y="870" width="44" height="24" rx="6" fill="#182235" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="204" y="887" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#A78BFA">FK</text>
+  <text x="240" y="888" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">student_id</text>
+  <text x="1076" y="888" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(32) -&gt; students</text>
+  <rect x="182" y="910" width="44" height="24" rx="6" fill="#182235" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="204" y="927" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">FK</text>
+  <text x="240" y="928" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">session_id</text>
+  <text x="1076" y="928" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">UUID -&gt; sessions</text>
+  <rect x="182" y="950" width="44" height="24" rx="6" fill="#182235" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="204" y="967" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38BDF8">FK</text>
+  <text x="240" y="968" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">node_id</text>
+  <text x="1076" y="968" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(64) -&gt; edge_nodes</text>
+  <text x="240" y="1008" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">liveness_score</text>
+  <text x="1076" y="1008" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">FLOAT  /* MiniFASNet &gt;= 0.85 */</text>
+  <text x="240" y="1048" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">confidence</text>
+  <text x="1076" y="1048" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">FLOAT  /* 512-D Cosine */</text>
+  <text x="240" y="1088" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">evidence_crop_url</text>
+  <text x="1076" y="1088" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">TEXT</text>
+  <text x="240" y="1128" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">sync_mode</text>
+  <text x="1076" y="1128" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">VARCHAR(16) /* ONLINE | OFFLINE */</text>
+  <text x="240" y="1168" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">checked_in_at</text>
+  <text x="1076" y="1168" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">TIMESTAMPTZ NOT NULL</text>
+  <rect x="1300" y="720" width="940" height="440" rx="16" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="1300" y="720" width="940" height="4" rx="2" fill="#F59E0B"/>
+  <rect x="1300" y="724" width="940" height="68" fill="#141E30"/>
+  <text x="1324" y="756" class="mono" font-size="22" font-weight="700" fill="#FFFFFF">outbox_events</text>
+  <text x="2216" y="756" text-anchor="end" class="mono" font-size="13" font-weight="600" fill="#F59E0B">TRANSACTIONAL OUTBOX QUEUE (LOCAL EDGE)</text>
+  <line x1="1300" y1="792" x2="2240" y2="792" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="1322" y="810" width="44" height="24" rx="6" fill="#182235" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="1344" y="827" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F59E0B">PK</text>
+  <text x="1380" y="828" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">event_id</text>
+  <text x="2216" y="828" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">UUID</text>
+  <rect x="1322" y="850" width="44" height="24" rx="6" fill="#182235" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="1344" y="867" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F59E0B">UQ</text>
+  <text x="1380" y="868" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">idempotency_key</text>
+  <text x="2216" y="868" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">CHAR(64) UNIQUE</text>
+  <rect x="1322" y="890" width="44" height="24" rx="6" fill="#182235" stroke="#10B981" stroke-width="1.2"/>
+  <text x="1344" y="907" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#10B981">FK</text>
+  <text x="1380" y="908" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">aggregate_id</text>
+  <text x="2216" y="908" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">UUID -&gt; attendance_logs(log_id)</text>
+  <text x="1380" y="948" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">payload</text>
+  <text x="2216" y="948" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">JSONB NOT NULL</text>
+  <text x="1380" y="988" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">status</text>
+  <text x="2216" y="988" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">ENUM(&#x27;PENDING&#x27;, &#x27;SYNCED&#x27;)</text>
+  <text x="1380" y="1028" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">retry_count</text>
+  <text x="2216" y="1028" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">INT DEFAULT 0</text>
+  <text x="1380" y="1068" class="mono" font-size="16" font-weight="600" fill="#E2E8F0">created_at</text>
+  <text x="2216" y="1068" text-anchor="end" class="mono" font-size="15" fill="#94A3B8">TIMESTAMPTZ DEFAULT NOW()</text>
+  <path d="M 424 556 L 424 692" fill="none" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr-violet)"/>
+  <rect x="344" y="608" width="160" height="34" rx="17" fill="#0B0F17" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="424.0" y="629.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#A78BFA">1 : N  student_id</text>
+  <path d="M 1200 556 L 1200 626 L 680 626 L 680 692" fill="none" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+  <rect x="860" y="608" width="164" height="34" rx="17" fill="#0B0F17" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="942.0" y="629.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#38BDF8">1 : N  session_id</text>
+  <path d="M 1976 556 L 1976 658 L 940 658 L 940 692" fill="none" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+  <rect x="1440" y="640" width="150" height="34" rx="17" fill="#0B0F17" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="1515.0" y="661.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#38BDF8">1 : N  node_id</text>
+  <path d="M 1100 940 L 1292 940" fill="none" stroke="#10B981" stroke-width="2.5" marker-end="url(#arr-emerald)"/>
+  <rect x="1118" y="886" width="164" height="36" rx="18" fill="#0B0F17" stroke="#10B981" stroke-width="1.2"/>
+  <text x="1200.0" y="908.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#10B981">1 : N aggregate</text>
+
+  <!-- Footer Color Legend -->
+  <line x1="64" y1="1264" x2="2336" y2="1264" stroke="#1E293B" stroke-width="1.5"/>
+  <circle cx="76" cy="1298" r="6" fill="#38BDF8"/>
+  <text x="92" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Edge AI / Stream</text>
+  <circle cx="268" cy="1298" r="6" fill="#10B981"/>
+  <text x="284" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Verified / Synced / Crypto</text>
+  <circle cx="536" cy="1298" r="6" fill="#F59E0B"/>
+  <text x="552" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Local Buffer / Outbox / Temporal</text>
+  <circle cx="848" cy="1298" r="6" fill="#EF4444"/>
+  <text x="864" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Spoof Rejected / Offline</text>
+  <circle cx="1104" cy="1298" r="6" fill="#A78BFA"/>
+  <text x="1120" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">FastAPI Cloud / Web Portal</text>
+  <text x="2336" y="1303" text-anchor="end" class="mono" font-size="14" font-weight="600" fill="#64748B">SMART CAMPUS 2026 FINAL ROUND  &#8226;  DUT FACULTY OF ELECTRICAL ENGINEERING</text>
+</svg>

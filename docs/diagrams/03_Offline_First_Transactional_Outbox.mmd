@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    participant AI as Edge AI Worker
+    participant PG as Local PostgreSQL
+    participant OB as Outbox Replay Worker
+    participant CL as FastAPI Cloud + Render DB
+
+    rect rgb(16, 42, 34)
+    Note over AI,CL: Phase 1 - Normal Online Operation
+    AI->>PG: BEGIN; INSERT attendance_logs + outbox_events (PENDING); COMMIT
+    OB->>CL: HTTPS POST /punch [Idempotency-Key: sha256(room+sid+sess+win)]
+    CL-->>OB: 200 OK -> UPDATE outbox_events SET status='SYNCED'
+    end
+
+    rect rgb(48, 18, 24)
+    Note over AI,CL: Phase 2 - 100% Campus Network Outage (OFFLINE MODE)
+    AI->>PG: Continues 8.2 FPS (145 ms P95) -> Atomic COMMIT (PENDING)
+    OB--xCL: Connection Timeout -> Exponential Backoff (0 Lost Records)
+    end
+
+    rect rgb(16, 35, 54)
+    Note over AI,CL: Phase 3 - Connectivity Restored (Zero-Duplication Replay)
+    OB->>PG: Poll PENDING Queue FIFO
+    OB->>CL: Replay POST /punch (Idempotency-Key preserved)
+    CL->>CL: INSERT ... ON CONFLICT (idempotency_key) DO NOTHING
+    CL-->>OB: 200 OK (Idempotent ACK) -> Mark SYNCED [0 Lost • 0 Duplicates]
+    end

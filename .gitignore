@@ -1,20 +1,39 @@
-﻿__pycache__/
+﻿# Python & Virtual Environments
+__pycache__/
 *.pyc
+*.pyo
+.venv/
+venv/
+.vscode/
+
+# Secrets, Keys & Environment Config
+.env
+.env.*
+*.key
+*.pem
+*.crt
+
+# Local Databases & Runtime State
+*.db
+*.sqlite
+*.sqlite3
 webcams_registry.json
 device_config.json
 local_vectors_cache.json
 session_punch_cache.json
 offline_attendance_queue.json
-.vscode/
 
-# Runtime & Sensitive files
+# Captured Student Face Images & Evidence Crops
+captured_faces/
+evidence/
+evidence_crops/
+faces/
+crops/
+*.jpg
+*.jpeg
+
+# Logs & Backups
 *.log
 *.pid
 *.bak
 *.backup
-webcams_registry.json
-local_vectors_cache.json
-offline_attendance_queue.json
-session_punch_cache.json
-__pycache__/
-.venv/

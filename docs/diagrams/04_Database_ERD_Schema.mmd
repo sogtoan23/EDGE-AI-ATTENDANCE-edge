@@ -1,0 +1,50 @@
+erDiagram
+    students ||--o{ attendance_logs : "checks in"
+    sessions ||--o{ attendance_logs : "records"
+    edge_nodes ||--o{ attendance_logs : "captures"
+    attendance_logs ||--o{ outbox_events : "triggers"
+
+    students {
+        varchar student_id PK
+        varchar full_name
+        varchar class_code
+        bytea encrypted_embedding
+        timestamptz enrolled_at
+    }
+    edge_nodes {
+        varchar node_id PK
+        varchar room_code
+        inet ip_address
+        varchar camera_source
+        varchar firmware_version
+        timestamptz last_heartbeat
+    }
+    sessions {
+        uuid session_id PK
+        varchar course_code
+        varchar room_code
+        varchar lecturer_id
+        timestamptz start_time
+        timestamptz end_time
+    }
+    attendance_logs {
+        uuid log_id PK
+        char idempotency_key UK
+        varchar student_id FK
+        uuid session_id FK
+        varchar node_id FK
+        float liveness_score
+        float confidence
+        text evidence_crop_url
+        varchar sync_mode
+        timestamptz checked_in_at
+    }
+    outbox_events {
+        uuid event_id PK
+        char idempotency_key UK
+        uuid aggregate_id FK
+        jsonb payload
+        enum status
+        int retry_count
+        timestamptz created_at
+    }

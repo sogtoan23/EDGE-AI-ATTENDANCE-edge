@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1350" viewBox="0 0 2400 1350">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap');
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace; }
+    </style>
+    <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="65%">
+      <stop offset="55%" stop-color="#0B0F17" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#05080D" stop-opacity="0.65"/>
+    </radialGradient>
+    <marker id="arr-cyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#10B981"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Architectural Grid -->
+  <rect width="2400" height="1350" fill="#0B0F17"/>
+  <rect width="2400" height="1350" fill="url(#arch-grid)"/>
+  <rect width="2400" height="1350" fill="url(#vignette)"/>
+
+  <!-- Header Chrome -->
+  <text x="64" y="74" class="sans" font-size="16" font-weight="700" letter-spacing="2.2" fill="#64748B">DUT_SIXTTENDANCE  &#8226;  TECHNICAL ARCHITECTURE &amp; SYSTEM DIAGRAMS</text>
+  <text x="64" y="126" class="sans" font-size="40" font-weight="800" letter-spacing="-0.8" fill="#FFFFFF">01. End-to-End Edge-First System Architecture</text>
+  <rect x="1760" y="64" width="576" height="56" rx="28" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="2048" y="98" text-anchor="middle" class="mono" font-size="16" font-weight="600" fill="#38BDF8">EDGE-FIRST  •  ZERO CLOUD GPU  •  &lt;$85–90 / NODE</text>
+  <line x1="64" y1="158" x2="2336" y2="158" stroke="#1E293B" stroke-width="1.5"/>
+
+  <rect x="64" y="186" width="680" height="1052" rx="16" fill="#0B121F" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.75"/>
+  
+  <text x="96" y="232" class="sans" font-size="22" font-weight="800" fill="#FFFFFF">CLASSROOM EDGE NODE</text>
+  <rect x="414" y="204" width="300" height="38" rx="19" fill="#0D2821" stroke="#10B981" stroke-width="1.2"/>
+  <text x="564.0" y="227.9" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#10B981">&lt;$85–90 / NODE • ZERO GPU</text>
+  <rect x="874" y="186" width="652" height="1052" rx="16" fill="#0B121F" stroke="#A78BFA" stroke-width="1.5" stroke-opacity="0.75"/>
+  
+  <text x="906" y="232" class="sans" font-size="22" font-weight="800" fill="#FFFFFF">CLOUD BACKEND</text>
+  <rect x="1224" y="204" width="270" height="38" rx="19" fill="#1E1833" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="1359.0" y="227.9" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#A78BFA">RENDER CLOUD • STATELESS</text>
+  <rect x="1656" y="186" width="680" height="1052" rx="16" fill="#0B121F" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.75"/>
+  
+  <text x="1688" y="232" class="sans" font-size="22" font-weight="800" fill="#FFFFFF">CLIENT APPLICATIONS</text>
+  <rect x="2044" y="204" width="260" height="38" rx="19" fill="#102536" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="2174.0" y="227.9" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#38BDF8">WEB PORTAL &amp; WEFE API</text>
+  <rect x="96" y="276" width="616" height="198" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="96" y="276" width="616" height="4" rx="2" fill="#38BDF8"/>
+  <text x="126" y="316" class="mono" font-size="14" font-weight="700" fill="#38BDF8">COMPUTE HARDWARE</text>
+  <text x="126" y="356" class="sans" font-size="26" font-weight="800" fill="#FFFFFF">TEXHOO Q3 Mini-PC</text>
+  <text x="126" y="396" class="mono" font-size="16" fill="#CBD5E1">Intel Celeron N5095 (4C) • 4 GB RAM • Debian 12</text>
+  <rect x="126" y="418" width="370" height="34" rx="17" fill="#141F33" stroke="#334155" stroke-width="1.2"/>
+  <text x="311.0" y="439.9" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#94A3B8">systemd: edge-project.service</text>
+  <rect x="96" y="502" width="616" height="214" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="96" y="502" width="616" height="4" rx="2" fill="#38BDF8"/>
+  <text x="126" y="542" class="mono" font-size="14" font-weight="700" fill="#38BDF8">OPTICAL CAPTURE &amp; VOICE FEEDBACK</text>
+  <text x="126" y="582" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">USB UVC Camera + Wired AUX Speaker</text>
+  <text x="126" y="622" class="mono" font-size="16" fill="#CBD5E1">V4L2 Bounded Queue  •  :8080 MJPEG Live Stream</text>
+  <text x="126" y="656" class="mono" font-size="16" fill="#10B981">ALSA plughw:0,0  •  Offline VI/EN Voice Feedback</text>
+  <rect x="96" y="744" width="616" height="214" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="96" y="744" width="616" height="4" rx="2" fill="#38BDF8"/>
+  <text x="126" y="784" class="mono" font-size="14" font-weight="700" fill="#38BDF8">EDGE AI RUNTIME (CPU-ONLY)</text>
+  <text x="126" y="824" class="sans" font-size="24" font-weight="800" fill="#FFFFFF">ONNX Runtime 3-Stage Pipeline</text>
+  <text x="126" y="864" class="mono" font-size="16" fill="#CBD5E1">SCRFD-500M &#8594; MiniFASNet &#8594; INT8 MobileFaceNet</text>
+  <rect x="126" y="892" width="236" height="36" rx="18" fill="#0F2638" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="244.0" y="915.25" text-anchor="middle" class="mono" font-size="15" font-weight="600" fill="#38BDF8">8.2 FPS Sustained</text>
+  <rect x="378" y="892" width="240" height="36" rx="18" fill="#0F2638" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="498.0" y="915.25" text-anchor="middle" class="mono" font-size="15" font-weight="600" fill="#38BDF8">145 ms P95 Latency</text>
+  <rect x="96" y="986" width="616" height="224" rx="16" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="96" y="986" width="616" height="4" rx="2" fill="#F59E0B"/>
+  <text x="126" y="1026" class="mono" font-size="14" font-weight="700" fill="#F59E0B">OFFLINE-FIRST LOCAL PERSISTENCE</text>
+  <text x="126" y="1066" class="sans" font-size="25" font-weight="800" fill="#FFFFFF">Local PostgreSQL + Transactional Outbox</text>
+  <text x="126" y="1106" class="mono" font-size="16" fill="#CBD5E1">attendance_logs  +  outbox_events (PENDING/SYNCED)</text>
+  <text x="126" y="1142" class="mono" font-size="16" fill="#10B981">Fernet AES-128-CBC Encrypted 512-D Embeddings</text>
+  <text x="126" y="1178" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Zero raw face images stored • 60m+ offline survival</text>
+  <rect x="906" y="290" width="588" height="254" rx="16" fill="#0F172A" stroke="#A78BFA" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="906" y="290" width="588" height="4" rx="2" fill="#A78BFA"/>
+  <text x="936" y="334" class="mono" font-size="14" font-weight="700" fill="#A78BFA">API GATEWAY &amp; TELEMETRY</text>
+  <text x="936" y="378" class="sans" font-size="27" font-weight="800" fill="#FFFFFF">FastAPI Cloud Server</text>
+  <text x="936" y="420" class="mono" font-size="16" fill="#CBD5E1">REST API (HTTPS) + WebSocket (WSS)</text>
+  <text x="936" y="458" class="sans" font-size="16" fill="#94A3B8">Real-time roster embedding push to edge nodes</text>
+  <rect x="936" y="482" width="320" height="36" rx="18" fill="#1D1733" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="1096.0" y="504.9" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#A78BFA">X-Device-Token Auth • TLS 1.3</text>
+  <rect x="906" y="594" width="588" height="274" rx="16" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="906" y="594" width="588" height="4" rx="2" fill="#F59E0B"/>
+  <text x="936" y="638" class="mono" font-size="14" font-weight="700" fill="#F59E0B">EXACTLY-ONCE REPLAY HANDLER</text>
+  <text x="936" y="682" class="sans" font-size="27" font-weight="800" fill="#FFFFFF">Idempotent Ingestion Engine</text>
+  <text x="936" y="724" class="mono" font-size="15" fill="#CBD5E1">Header: Idempotency-Key: sha256(room+sid+sess)</text>
+  <text x="936" y="762" class="mono" font-size="15" fill="#F59E0B">INSERT ... ON CONFLICT (idempotency_key) DO NOTHING</text>
+  <rect x="936" y="798" width="330" height="38" rx="19" fill="#0D2821" stroke="#10B981" stroke-width="1.2"/>
+  <text x="1101.0" y="822.25" text-anchor="middle" class="mono" font-size="15" font-weight="600" fill="#10B981">0 Lost Records • 0 Duplicates</text>
+  <rect x="906" y="918" width="588" height="290" rx="16" fill="#0F172A" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="906" y="918" width="588" height="4" rx="2" fill="#10B981"/>
+  <text x="936" y="962" class="mono" font-size="14" font-weight="700" fill="#10B981">CENTRALIZED SYSTEM OF RECORD</text>
+  <text x="936" y="1006" class="sans" font-size="27" font-weight="800" fill="#FFFFFF">Cloud PostgreSQL (Render DB)</text>
+  <text x="936" y="1048" class="mono" font-size="16" fill="#CBD5E1">students • sessions • edge_nodes • attendance_logs</text>
+  <text x="936" y="1088" class="sans" font-size="16" fill="#94A3B8">Stores encrypted templates, timestamps, visual</text>
+  <text x="936" y="1116" class="sans" font-size="16" fill="#94A3B8">evidence crops &amp; session reconciliation logs</text>
+  <rect x="936" y="1142" width="340" height="36" rx="18" fill="#0D2821" stroke="#10B981" stroke-width="1.2"/>
+  <text x="1106.0" y="1164.9" text-anchor="middle" class="mono" font-size="14" font-weight="600" fill="#10B981">Append-Only Audit • Automated Backup</text>
+  <rect x="1688" y="290" width="616" height="390" rx="16" fill="#0F172A" stroke="#A78BFA" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="1688" y="290" width="616" height="4" rx="2" fill="#A78BFA"/>
+  <text x="1720" y="334" class="mono" font-size="14" font-weight="700" fill="#A78BFA">STUDENT ONBOARDING</text>
+  <text x="1720" y="378" class="sans" font-size="28" font-weight="800" fill="#FFFFFF">Self-Service eKYC Portal</text>
+  <text x="1720" y="426" class="sans" font-size="18" fill="#CBD5E1">&#8226; 3-Angle Capture (Front &#8226; Left &#8226; Right)</text>
+  <text x="1720" y="466" class="sans" font-size="18" fill="#CBD5E1">&#8226; SCRFD 112&#215;112 Crop &#8594; 512-D L2 Vector</text>
+  <text x="1720" y="506" class="sans" font-size="18" fill="#CBD5E1">&#8226; Encrypted with Fernet AES before storage</text>
+  <text x="1720" y="546" class="sans" font-size="18" fill="#CBD5E1">&#8226; Instant WebSocket roster push to classrooms</text>
+  <rect x="1720" y="594" width="240" height="42" rx="21" fill="#1D1733" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="1840.0" y="620.25" text-anchor="middle" class="mono" font-size="15" font-weight="600" fill="#A78BFA">&lt;10s Onboarding</text>
+  <rect x="1980" y="594" width="240" height="42" rx="21" fill="#0D2821" stroke="#10B981" stroke-width="1.2"/>
+  <text x="2100.0" y="620.25" text-anchor="middle" class="mono" font-size="15" font-weight="600" fill="#10B981">Zero Retraining</text>
+  <rect x="1688" y="730" width="616" height="478" rx="16" fill="#0F172A" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.75"/>
+  <rect x="1688" y="730" width="616" height="4" rx="2" fill="#10B981"/>
+  <text x="1720" y="774" class="mono" font-size="14" font-weight="700" fill="#10B981">OPERATIONS &amp; SUSTAINABILITY</text>
+  <text x="1720" y="818" class="sans" font-size="28" font-weight="800" fill="#FFFFFF">Lecturer &amp; Admin Web Dashboard</text>
+  <text x="1720" y="868" class="sans" font-size="18" fill="#CBD5E1">&#8226; Live class monitoring &amp; photo evidence audit</text>
+  <text x="1720" y="908" class="sans" font-size="18" fill="#CBD5E1">&#8226; Automated session reconciliation (On-Time/Late/Absent)</text>
+  <text x="1720" y="948" class="sans" font-size="18" fill="#CBD5E1">&#8226; Camera token &amp; edge node health diagnostics</text>
+  <text x="1720" y="988" class="sans" font-size="18" fill="#CBD5E1">&#8226; One-click Excel (.xlsx) attendance export</text>
+  <rect x="1720" y="1028" width="552" height="146" rx="16" fill="#0D192B" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.75"/>
+  
+  <text x="1744" y="1064" class="mono" font-size="14" font-weight="700" fill="#38BDF8">WEFE NEXUS OCCUPANCY API</text>
+  <text x="1744" y="1100" class="sans" font-size="17" font-weight="600" fill="#FFFFFF">Real-time room headcount triggers automated</text>
+  <text x="1744" y="1128" class="sans" font-size="17" font-weight="600" fill="#FFFFFF">HVAC &amp; lighting shutoff when rooms are empty</text>
+  <path d="M 906 410 L 718 410" fill="none" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr-violet)"/>
+  <rect x="732" y="344" width="154" height="48" rx="24" fill="#0B0F17" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="809.0" y="372.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#A78BFA">WSS Roster</text>
+  <path d="M 712 730 L 900 730" fill="none" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+  <rect x="732" y="666" width="154" height="48" rx="24" fill="#0B0F17" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="809.0" y="694.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#F59E0B">POST /punch</text>
+  <path d="M 906 1050 L 718 1050" fill="none" stroke="#10B981" stroke-width="2.5" marker-end="url(#arr-emerald)"/>
+  <rect x="732" y="986" width="154" height="48" rx="24" fill="#0B0F17" stroke="#10B981" stroke-width="1.2"/>
+  <text x="809.0" y="1014.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#10B981">200 OK ACK</text>
+  <path d="M 1688 470 L 1500 470" fill="none" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr-violet)"/>
+  <rect x="1514" y="404" width="154" height="48" rx="24" fill="#0B0F17" stroke="#A78BFA" stroke-width="1.2"/>
+  <text x="1591.0" y="432.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#A78BFA">eKYC Vector</text>
+  <path d="M 1494 960 L 1682 960" fill="none" stroke="#10B981" stroke-width="2.5" marker-start="url(#arr-emerald)" marker-end="url(#arr-emerald)"/>
+  <rect x="1514" y="894" width="154" height="48" rx="24" fill="#0B0F17" stroke="#10B981" stroke-width="1.2"/>
+  <text x="1591.0" y="922.55" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#10B981">REST + WSS</text>
+
+  <!-- Footer Color Legend -->
+  <line x1="64" y1="1264" x2="2336" y2="1264" stroke="#1E293B" stroke-width="1.5"/>
+  <circle cx="76" cy="1298" r="6" fill="#38BDF8"/>
+  <text x="92" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Edge AI / Stream</text>
+  <circle cx="268" cy="1298" r="6" fill="#10B981"/>
+  <text x="284" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Verified / Synced / Crypto</text>
+  <circle cx="536" cy="1298" r="6" fill="#F59E0B"/>
+  <text x="552" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Local Buffer / Outbox / Temporal</text>
+  <circle cx="848" cy="1298" r="6" fill="#EF4444"/>
+  <text x="864" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">Spoof Rejected / Offline</text>
+  <circle cx="1104" cy="1298" r="6" fill="#A78BFA"/>
+  <text x="1120" y="1303" class="sans" font-size="15" font-weight="600" fill="#94A3B8">FastAPI Cloud / Web Portal</text>
+  <text x="2336" y="1303" text-anchor="end" class="mono" font-size="14" font-weight="600" fill="#64748B">SMART CAMPUS 2026 FINAL ROUND  &#8226;  DUT FACULTY OF ELECTRICAL ENGINEERING</text>
+</svg>

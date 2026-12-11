@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph EDGE["Classroom Edge Node (<$85-90 / Node, Zero Cloud GPU)"]
+        HW["TEXHOO Q3 Mini-PC\nIntel N5095 • 4GB RAM • Debian 12\nsystemd: edge-project.service"]
+        CAM["USB UVC Camera (V4L2 Bounded Queue)\n:8080 MJPEG + Wired AUX Speaker (ALSA)"]
+        AI["ONNX Runtime 3-Stage Pipeline\n8.2 FPS • 145 ms P95 Latency"]
+        PG_LOCAL[("Local PostgreSQL\nattendance_logs + outbox_events\nFernet AES Embeddings")]
+        CAM --> AI --> PG_LOCAL
+        HW --- CAM
+    end
+
+    subgraph CLOUD["Cloud Backend (Render Cloud)"]
+        API["FastAPI Server\nREST + WebSocket Telemetry & Roster Sync"]
+        IDEMP["Idempotent Ingestion Engine\nSHA-256 Idempotency-Key Deduplication"]
+        PG_CLOUD[("Cloud PostgreSQL\nCentralized Attendance, Schedules, Evidence")]
+        API --> IDEMP --> PG_CLOUD
+    end
+
+    subgraph CLIENTS["Client Applications"]
+        PORTAL["Self-Service eKYC Portal\n3-Angle Enrollment (<10s, Zero Retraining)"]
+        DASH["Lecturer & Admin Web Dashboard\nLive Monitoring, Reconciliation, WEFE HVAC API"]
+    end
+
+    API -->|"WSS Roster Sync (Fernet AES)"| AI
+    PG_LOCAL -->|"HTTPS POST Outbox Replay"| IDEMP
+    IDEMP -->|"200 OK Idempotent ACK"| PG_LOCAL
+    PORTAL -->|"3-Angle Vector"| API
+    API <-->|"REST + WSS Live Telemetry"| DASH

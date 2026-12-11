@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph TRACK_A["Track A: Enrollment & Biometric Encryption (<10s, Zero Retraining)"]
+        A1["3-Angle Capture\nFront / Left / Right"] --> A2["SCRFD-500M\n5-Point Alignment (112x112)"]
+        A2 --> A3["INT8 MobileFaceNet\n512-D L2-Normalized Vector"]
+        A3 --> A4["Fernet AES-128-CBC\n+ HMAC Encryption at Rest"]
+        A4 --> A5["Edge Roster Sync\nWebSocket Push"]
+    end
+
+    subgraph TRACK_B["Track B: Real-Time Classroom Doorway Inference (8.2 FPS | 145 ms P95)"]
+        B0["V4L2 Frame Grabber\nBounded Queue"] --> B1["Stage 1: SCRFD-500M\nDetection & 112x112 Alignment"]
+        B1 --> B2["Stage 2: MiniFASNet\nPassive Liveness PAD"]
+        B2 -->|"Score >= 0.85"| B3["Stage 3: INT8 MobileFaceNet\nCosine Similarity Search"]
+        B2 -->|"Score < 0.85"| REJ["REJECT SPOOF\nISO/IEC 30107-3 APCER < 3%"]
+        B3 --> B4["Stage 4: 3-of-5s Temporal Filter"]
+        B4 -->|">= 3 Hits / 5s"| B5["Atomic Check-In Commit\n+ ALSA Voice Confirmation"]
+        B4 -->|"< 3 Hits / 5s"| PASS["IGNORE PASSERBY\n100% <1s Hallway Rejection"]
+    end
+
+    A5 -.->|"Decrypted In-Memory Index"| B3
